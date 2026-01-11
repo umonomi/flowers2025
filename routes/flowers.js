@@ -1,8 +1,10 @@
 var express = require('express');
 var router = express.Router();
 var Flowers = require('../models/flower').Flowers;
+var checkAuth = require("../middlewares/checkAuth.js");
 /* GET users listing. */
-router.get('/', function(req, res, next) {
+router.get("/:nick", checkAuth, async function(req, res, next) {
+
   res.send('Новый маршрутизатор, для маршрутов, начинающихся с flowers');
 });
 /* Страница цветов */
