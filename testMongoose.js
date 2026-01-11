@@ -1,9 +1,18 @@
 const mongoose = require('mongoose');
 mongoose.connect('mongodb://127.0.0.1:27017/testMongoose2025');
 
+const blossomsSchema = new mongoose.Schema({ 
+  name: String 
+});
 
-const blossoms = mongoose.model('Flowers', { name: String });
+blossomsSchema.methods.show = function () {
+  console.log(`${this.name} — в магазине прямо сейчас!`);
+};
 
-const roses = new blossoms({ name: 'roses' });
+const Blossoms = mongoose.model('Flowers', blossomsSchema);
 
-roses.save().then(() => console.log('Букет сохранён<3'));
+const roses = new Blossoms({ name: 'Roses' });
+roses.save().then(() => {
+  console.log('Букет сохранён<3');
+  roses.show(); 
+});
